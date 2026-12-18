@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA AI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+background:#080d19;
+color:white;
+font-family:Arial,sans-serif;
+}
+header{
+background:#111a2d;
+padding:20px;
+text-align:center;
+border-bottom:1px solid #293a58;
+}
+header h1{color:#42a5ff;font-size:30px}
+header p{color:#aaa;margin-top:6px}
+main{max-width:750px;margin:auto;padding:20px}
+.welcome{text-align:center;padding:45px 10px}
+.welcome h2{font-size:28px;margin-bottom:12px}
+.welcome p{color:#aaa}
+.chat{
+background:#111a2d;
+border:1px solid #293a58;
+border-radius:16px;
+padding:15px;
+}
+#messages{
+height:350px;
+overflow-y:auto;
+}
+.message{
+padding:13px;
+margin:10px 0;
+border-radius:12px;
+line-height:1.5;
+overflow-wrap:anywhere;
+}
+.bot{background:#202d43}
+.user{background:#174d83;text-align:right}
+.input-area{
+display:flex;
+gap:8px;
+margin-top:12px;
+}
+input{
+flex:1;
+width:50%;
+padding:14px;
+border-radius:10px;
+border:1px solid #405474;
+background:#080d19;
+color:white;
+font-size:16px;
+}
+button{
+background:#2685ed;
+border:0;
+border-radius:10px;
+padding:14px 18px;
+color:white;
+font-weight:bold;
+}
+footer{
+text-align:center;
+padding:25px;
+color:#8492a8;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>✦ NOVA AI</h1>
+<p>Your Personal AI Assistant</p>
+</header>
+
+<main>
+<div class="welcome">
+<h2>Welcome to NOVA AI 🚀</h2>
+<p>Ask anything. Explore everything.</p>
+</div>
+
+<div class="chat">
+<div id="messages">
+<div class="message bot">
+Hello! 👋 I am NOVA AI. How can I help you today?
+</div>
+</div>
+
+<div class="input-area">
+<input id="userInput" placeholder="Type your message..."
+onkeydown="if(event.key==='Enter')sendMessage()">
+<button onclick="sendMessage()">Send</button>
+</div>
+</div>
+</main>
+
+<footer>© 2026 NOVA AI | All Rights Reserved</footer>
+
+<script>
+function sendMessage(){
+let input=document.getElementById("userInput");
+let messages=document.getElementById("messages");
+let text=input.value.trim();
+
+if(!text)return;
+
+let user=document.createElement("div");
+user.className="message user";
+user.textContent=text;
+messages.appendChild(user);
+
+let bot=document.createElement("div");
+bot.className="message bot";
+bot.textContent="I received your message! Real AI responses will be available after connecting an AI API.";
+messages.appendChild(bot);
+
+input.value="";
+messages.scrollTop=messages.scrollHeight;
+}
+</script>
+
+</body>
+</html>
